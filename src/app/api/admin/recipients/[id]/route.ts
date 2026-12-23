@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/prisma'
 import { isValidSessionToken } from '@/lib/auth'
 
@@ -23,6 +24,7 @@ export async function DELETE(
   }
 
   await prisma.recipient.delete({ where: { id } })
+  revalidatePath('/')
 
   return NextResponse.json({ success: true })
 }

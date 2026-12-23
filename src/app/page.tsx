@@ -1,4 +1,7 @@
-export const dynamic = 'force-dynamic'
+// Serve a cached page and query the DB at most once an hour. Rendering per request let
+// link-preview bots keep the Neon compute awake and use up the monthly quota.
+// Admin edits refresh it immediately via revalidatePath('/').
+export const revalidate = 3600
 
 import { getHomepageStats } from '@/lib/stats'
 import HomeHero from '@/components/home/HomeHero'

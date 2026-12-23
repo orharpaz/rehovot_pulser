@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/prisma'
 import { validateCampaign } from '@/lib/validation'
 import { generateUniqueSlug } from '@/lib/slug'
@@ -82,6 +83,8 @@ export async function POST(request: NextRequest) {
       messages: { orderBy: { sortOrder: 'asc' } },
     },
   })
+
+  revalidatePath('/')
 
   return NextResponse.json({ campaign: serializeCampaign(campaign) }, { status: 201 })
 }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/prisma'
 import { validateCampaign } from '@/lib/validation'
 import { isValidSessionToken } from '@/lib/auth'
@@ -103,6 +104,8 @@ export async function PATCH(
       messages: { orderBy: { sortOrder: 'asc' } },
     },
   })
+
+  revalidatePath('/')
 
   return NextResponse.json({ campaign: serializeCampaign(updated) })
 }
